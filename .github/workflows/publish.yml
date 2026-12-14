@@ -1,0 +1,31 @@
+name: Publish AEL
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: publish-ael
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Sync the latest stable formula
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh api repos/0xff-ai/ael/releases/latest --jq .tag_name)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          mkdir -p Formula
+          gh release download "$tag" -R 0xff-ai/ael -p ael.rb -O Formula/ael.rb --clobber
+          grep -Fxq "  version \"${tag#v}\"" Formula/ael.rb
+          git add Formula/ael.rb
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "ael ${tag#v}"
+          git push
