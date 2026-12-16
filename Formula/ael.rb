@@ -1,28 +1,28 @@
 class Ael < Formula
   desc "Verify repository specifications against source code"
   homepage "https://ael.sh/"
-  version "0.2.0"
+  version "0.3.0"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
       url "https://github.com/0xff-ai/ael/releases/download/v#{version}/ael-aarch64-apple-darwin.tar.gz"
-      sha256 "28d989d91efd132404231f4a42ab43c63adb518c24e0c6c1836aa293d46005dc"
+      sha256 "28706e5ec4373fa09a58b8ffcd8683aee5a4ae2543779331ee842958372fa016"
     end
     on_intel do
       url "https://github.com/0xff-ai/ael/releases/download/v#{version}/ael-x86_64-apple-darwin.tar.gz"
-      sha256 "7f7fe89b790e0154b2f7775cb31b75db5568ca90a638e1d33c4d8f1fdd032f61"
+      sha256 "0ecb43e3bdb0d7b90b42e49e941dd3ab46d9cfb72e8fce1822fe172a442202cd"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/0xff-ai/ael/releases/download/v#{version}/ael-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "1e2e7f23d0a0ff16755a0ab949905a6eddda102871b8597717a9d80d2d58e5f0"
+      sha256 "09456de5f2de2560cd496b8509034458077e1db5ab458e19edc652a643d38ecb"
     end
     on_intel do
       url "https://github.com/0xff-ai/ael/releases/download/v#{version}/ael-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "297e39eb608b076fefc2034f05e9b40861d70a663608e2b874427d4cd12f6d29"
+      sha256 "77fb50379f891f3ae3923cd16dbd9d64b5da8dfcbc3b19fc58583ac9240c4b4c"
     end
   end
 
